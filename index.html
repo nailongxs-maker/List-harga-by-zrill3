@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍 LIST HARGA JUALAN - WA Order</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(125deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+            background-size: 400% 400%;
+            animation: rgbBG 15s ease infinite;
+            padding: 20px;
+        }
+
+        @keyframes rgbBG {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,255,255,0.5);
+            animation: borderRGB 3s linear infinite;
+        }
+
+        @keyframes borderRGB {
+            0% { box-shadow: 0 0 50px #ff0000, 0 0 0 3px #ff0000; }
+            20% { box-shadow: 0 0 50px #ff8800, 0 0 0 3px #ff8800; }
+            40% { box-shadow: 0 0 50px #ffff00, 0 0 0 3px #ffff00; }
+            60% { box-shadow: 0 0 50px #00ff00, 0 0 0 3px #00ff00; }
+            80% { box-shadow: 0 0 50px #0088ff, 0 0 0 3px #0088ff; }
+            100% { box-shadow: 0 0 50px #ff0000, 0 0 0 3px #ff0000; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000000, #1a1a2e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #ff00ff);
+            border-image-slice: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #ff0000, #ff8800, #ffff00, #00ff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 2s ease infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 20px #ff0000; }
+            50% { text-shadow: 0 0 40px #00ff00; }
+        }
+
+        .header p {
+            color: #fff;
+            font-size: 1em;
+        }
+
+        /* ===== TOMBOL WHATSAPP HEADER ===== */
+        .wa-header-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.1em;
+            border: 2px solid white;
+            box-shadow: 0 0 20px #25D366;
+            animation: waPulse 1.5s ease infinite;
+            transition: all 0.3s;
+        }
+
+        .wa-header-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #25D366;
+        }
+
+        @keyframes waPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== TOMBOL WHATSAPP FLOATING ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 35px;
+            line-height: 70px;
+            box-shadow: 0 0 30px #25D366;
+            animation: waFloat 2s ease infinite;
+            z-index: 1000;
+            text-decoration: none;
+            border: 3px solid white;
+            transition: all 0.3s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 0 50px #25D366;
+        }
+
+        @keyframes waFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Tooltip untuk WA Float */
+        .wa-float-tooltip {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            background: #128C7E;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 0 20px #25D366;
+            z-index: 999;
+            animation: tooltipFade 2s ease infinite;
+            border: 1px solid white;
+        }
+
+        @keyframes tooltipFade {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .search-box {
+            padding: 15px;
+            background: #0a0a0a;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid;
+            border-image: linear-gradient(90deg, #ff0000, #ff00ff);
+            border-image-slice: 1;
+            border-radius: 50px;
+            font-size: 1em;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 30px #ff00ff;
+        }
+
+        .categories {
+            padding: 15px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #0f0f0f;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 50px;
+            background: #2a2a2a;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .category-btn:hover {
+            background: #ff00ff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff00ff;
+        }
+
+        .category-btn.active {
+            background: linear-gradient(135deg, #ff0000, #ff00ff);
+            animation: pulse 1s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .product-list {
+            padding: 15px;
+            background: #0a0a0a;
+        }
+
+        .product-item {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            animation: cardBorder 4s linear infinite;
+        }
+
+        @keyframes cardBorder {
+            0% { border-color: #ff0000; }
+            25% { border-color: #00ff00; }
+            50% { border-color: #0000ff; }
+            75% { border-color: #ff00ff; }
+            100% { border-color: #ff0000; }
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .product-header:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .product-info h3 {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: linear-gradient(135deg, #ff0000, #ff00ff);
+            border-radius: 50px;
+            font-size: 0.8em;
+            color: white;
+        }
+
+        .product-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .expand-icon {
+            color: #ff00ff;
+            margin-left: 10px;
+            font-size: 1.2em;
+        }
+
+        /* KETERANGAN PRODUK YANG SIMPEL */
+        .product-detail-simple {
+            padding: 15px;
+            background: #1f1f1f;
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #0088ff, #ff00ff);
+            border-image-slice: 1;
+            display: none;
+        }
+
+        .product-detail-simple.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .detail-label {
+            width: 90px;
+            color: #ff00ff;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .detail-value.price {
+            color: #ffff00;
+            font-weight: bold;
+        }
+
+        .detail-value.stock {
+            color: #00ff00;
+        }
+
+        .detail-value.sold {
+            color: #ff8800;
+        }
+
+        .promo-badge {
+            background: linear-gradient(135deg, #ff0000, #ff8800);
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: 10px;
+            animation: promoGlow 1s ease infinite;
+        }
+
+        @keyframes promoGlow {
+            0%, 100% { box-shadow: 0 0 10px #ff0000; }
+            50% { box-shadow: 0 0 30px #ff8800; }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px;
+            background: #0f0f0f;
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            border-image-slice: 1;
+        }
+
+        .stat-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffff00, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #000000;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            background: linear-gradient(135deg, #ff0000, #ff00ff);
+            border-radius: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .detail-row {
+                flex-direction: column;
+            }
+            
+            .detail-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .wa-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                line-height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .wa-float-tooltip {
+                bottom: 80px;
+                right: 20px;
+                font-size: 0.8em;
+                padding: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== TOMBOL WHATSAPP FLOATING (MELAYANG) ===== -->
+    <!-- GANTI 6281234567890 DENGAN NOMOR WA ANDA! Contoh: 6281234567890 -->
+    <a href="https://wa.me/6285381003063?text=Halo%20min%2C%20saya%20mau%20order" 
+       class="wa-float" 
+       target="_blank" 
+       title="Chat WhatsApp">
+       💬
+    </a>
+    <div class="wa-float-tooltip">Chat Order</div>
+
+    <div class="container">
+        <div class="header">
+            <h1> PRICE LIST</h1>
+            <p>⚡ PT JASTEB DAN RESELLER ALL ANTI PTPT ⚡</p>
+            
+            <!-- ===== TOMBOL WHATSAPP DI HEADER ===== -->
+            <!-- GANTI 6281234567890 DENGAN NOMOR WA ANDA! -->
+            <a href="https://wa.me/6285381003063?text=Halo%20min%2C%20saya%20mau%20order" 
+               class="wa-header-button" 
+               target="_blank">
+               💬 ORDER VIA WHATSAPP
+            </a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Cari produk atau kategori...">
+        </div>
+
+        <div class="categories" id="categories"></div>
+
+        <div class="product-list" id="productList"></div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="footer">
+            <p>© 2026 Price List | Klik produk untuk lihat keterangan</p>
+            <!-- ===== TOMBOL WHATSAPP DI FOOTER ===== -->
+            <!-- GANTI 6281234567890 DENGAN NOMOR WA ANDA! -->
+            <p style="margin-top: 10px;">
+                <a href="https://wa.me/6285381003063?text=Halo%20min%2C%20saya%20mau%20order" 
+                   style="color: #25D366; text-decoration: none; font-weight: bold;"
+                   target="_blank">
+                   📱 KLIK UNTUK CHAT WA
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // =========== DATA PRODUK ===========
+        const products = [
+            // JASTEB GACOR🔥
+            { 
+                id: 1, 
+                name: 'JASTEB GACOR🔥 100 RESS', 
+                price: 2000, 
+                category: 'JASTEB GACOR🔥',
+                desc: 'BISA JUAL UNCHEK BISA CEK² SENDIRI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 2, 
+                name: 'JASTEB GACOR🔥 200 RESS', 
+                price: 4000, 
+                category: 'JASTEB GACOR🔥',
+                desc: 'BISA JUAL UNCHEK BISA CEK² SENDIRI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 3, 
+                name: 'JASTEB GACOR🔥 300 RESS', 
+                price: 6000, 
+                category: 'JASTEB GACOR🔥',
+                desc: 'BISA JUAL UNCHEK BISA CEK² SENDIRI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 4, 
+                name: 'JASTEB GACOR🔥 400 RESS', 
+                price: 8000, 
+                category: 'JASTEB GACOR🔥',
+                desc: 'BISA JUAL UNCHEK BISA CEK² SENDIRI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 5, 
+                name: 'JASTEB GACOR🔥 500 RESS', 
+                price: 10000, 
+                category: 'JASTEB GACOR🔥',
+                desc: 'BISA JUAL UNCHEK BISA CEK² SENDIRI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            
+            // UNCHEK🔥
+            { 
+                id: 6, 
+                name: 'UNCHEK🔥 10 RESULTS', 
+                price: 2000, 
+                category: 'UNCHEK🔥',
+                desc: 'BISA DAPAT AKUN JIKA HOKI‼️',
+                stock: 400,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 7, 
+                name: 'UNCHEK🔥 20 RESULTS', 
+                price: 4000, 
+                category: 'UNCHEK🔥',
+                desc: 'BISA DAPAT AKUN JIKA HOKI‼️',
+                stock: 400,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 8, 
+                name: 'UNCHEK🔥 30 RESULTS', 
+                price: 6000, 
+                category: 'UNCHEK🔥',
+                desc: 'BISA DAPAT AKUN JIKA HOKI‼️',
+                stock: 400,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 9, 
+                name: 'UNCHEK🔥 40 RESULTS', 
+                price: 8000, 
+                category: 'UNCHEK🔥',
+                desc: 'BISA DAPAT AKUN JIKA HOKI‼️',
+                stock: 400,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 10, 
+                name: 'UNCHEK🔥 50 RESULTS', 
+                price: 10000, 
+                category: 'UNCHEK🔥',
+                desc: 'BISA DAPAT AKUN JIKA HOKI‼️',
+                stock: 400,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            
+            // PT JASTEB
+            { 
+                id: 11, 
+                name: 'PT JASTEB BIASA', 
+                price: 5000, 
+                category: 'PT JASTEB',
+                desc: 'KEUNTANG ,ANTI PTPT,DAPAT PANEL BERSAMA 2,BISA OPEN JASTEB/UNCHEK,JUAL ECER/JIMEL,CEK SENDIRI,STOK AKUN GG,RESS MURNI,RESS BERISI+BER IP+CITY+LON',
+                stock: 30,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 12, 
+                name: 'OWN PT JASTEB FREE 1 PANEL PRIBADI', 
+                price: 10000, 
+                category: 'PT JASTEB',
+                desc: 'KEUNTANG ,ANTI PTPT,DAPAT PANEL BERSAMA 2,BISA OPEN JASTEB/UNCHEK,JUAL ECER/JIMEL,CEK SENDIRI,STOK AKUN GG,RESS MURNI,RESS BERISI+BER IP+CITY+LON',
+                stock: 20,
+                sold: 'banyak',
+                promo: 'FREE 1 PANEL PRIBADI'
+            },
+            
+            // RESELLER PT/PANEL
+            { 
+                id: 13, 
+                name: 'RESELLER PT JASTEB', 
+                price: 15000, 
+                category: 'RESELLER PT/PANEL',
+                desc: 'BISA JUAL PT JASTEB BIASA',
+                stock: 5,
+                sold: 'banyak',
+                promo: 'FREE 1 PANEL PRIBADI'
+            },
+            { 
+                id: 14, 
+                name: 'RESELLER PANEL JASTEB', 
+                price: 15000, 
+                category: 'RESELLER PT/PANEL',
+                desc: 'BISA JUAL PANEL JASTEB DAN JUAL RESELLER PANEL JASTEB',
+                stock: 20,
+                sold: 'banyak',
+                promo: 'FREE 1 PANEL PRIBADI'
+            },
+            
+            //MURNOK/NOKOS
+            { 
+                id: 15, 
+                name: 'MURNOK', 
+                price: 2000, 
+                category: 'MURNOK/NOKOS',
+                desc: 'MURNOK [MURID NOKOS]',
+                stock: 20,
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            { 
+                id: 16, 
+                name: 'NOKOS WA', 
+                price: 5000, 
+                category: 'MURNOK/NOKOS',
+                desc: 'NOKOS [NOMOR KOSONG]',
+                stock: 'terbatas',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            
+            //LOGO JB 
+            { 
+                id: 18, 
+                name: 'LOGO JB', 
+                price: 2000, 
+                category: 'LOGO JB ALL',
+                desc: 'PILIH LOGO TEKAN WA DI BAWAH👇',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: '❌❌❌'
+            },
+            
+            //PANEL PRIBADI
+            { 
+                id: 19, 
+                name: 'PANRL PRIBADI FREE GANTI 5 KALI', 
+                price: 8000, 
+                category: 'PANEL JASTEB PRIBADI',
+                desc: 'dapet 1 panel prib, bisa ganti nama result, bisa open pt jasteb, bisa open jasteb/unchek, bisa open ecer/jimel, bisa cek cek sepuasnya, max email unlimited, ress murni & berisi ,bisa dapet akun gg², mokad & ada kendala,pasti di ganti baru ,dll..., JAMIM BALMOD JUTAAN,ASAL NIAT OPEN',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 5 KALI'
+            },
+            { 
+                id: 20, 
+                name: 'PANRL PRIBADI FREE GANTI UNLI', 
+                price: 12000, 
+                category: 'PANEL JASTEB PRIBADI',
+                desc: 'dapet 1 panel prib, bisa ganti nama result, bisa open pt jasteb, bisa open jasteb/unchek, bisa open ecer/jimel, bisa cek cek sepuasnya, max email unlimited, ress murni & berisi ,bisa dapet akun gg², mokad & ada kendala,pasti di ganti baru ,dll..., JAMIM BALMOD JUTAAN,ASAL NIAT OPEN',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI SAMPAI JASTEB ENGGAD'
+            },
+            
+            //PANEL RUN SC/BOT
+            { 
+                id: 21, 
+                name: '2GB', 
+                price: 1000, 
+                category: 'PANEL RUN SC/BOT',
+                desc: 'GARANSI 15 HARI FREE GANTI 2 KALI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 2 KALI'
+            },
+            { 
+                id: 22, 
+                name: '4GB', 
+                price: 2000, 
+                category: 'PANEL RUN SC/BOT',
+                desc: 'GARANSI 15 HARI FREE GANTI 2 KALI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 2 KALI'
+            },
+            { 
+                id: 23, 
+                name: '6GB', 
+                price: 3000, 
+                category: 'PANEL RUN SC/BOT',
+                desc: 'GARANSI 15 HARI FREE GANTI 2 KALI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 2 KALI'
+            },
+            { 
+                id: 24, 
+                name: '8GB', 
+                price: 4000, 
+                category: 'PANEL RUN SC/BOT',
+                desc: 'GARANSI 15 HARI FREE GANTI 2 KALI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 2 KALI'
+            },
+            { 
+                id: 25, 
+                name: 'UNLI GB', 
+                price: 5000, 
+                category: 'PANEL RUN SC/BOT',
+                desc: 'GARANSI 15 HARI FREE GANTI 2 KALI',
+                stock: 'unli',
+                sold: 'banyak',
+                promo: 'FREE GANTI 2 KALI'
+            },
+        ];
+
+        // Variabel untuk menyimpan produk yang sedang terbuka
+        let openProductId = null;
+
+        // Kategori
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        // Ambil kategori unik
+        const categories = ['all', ...new Set(products.map(p => p.category))];
+
+        // Tampilkan kategori
+        function renderCategories() {
+            const categoriesHtml = categories.map(category => `
+                <button class="category-btn ${category === currentCategory ? 'active' : ''}" 
+                        onclick="filterByCategory('${category}')">
+                    ${category === 'all' ? '✨ SEMUA ✨' : category}
+                </button>
+            `).join('');
+            document.getElementById('categories').innerHTML = categoriesHtml;
+        }
+
+        // Filter produk
+        function getFilteredProducts() {
+            return products.filter(product => {
+                const matchesCategory = currentCategory === 'all' || product.category === currentCategory;
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                     product.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                                     (product.desc && product.desc.toLowerCase().includes(searchTerm.toLowerCase()));
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        // Format harga
+        function formatPrice(price) {
+            return 'Rp ' + price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Toggle detail produk
+        function toggleDetail(productId) {
+            if (openProductId === productId) {
+                openProductId = null; // Tutup jika sudah terbuka
+            } else {
+                openProductId = productId; // Buka yang baru
+            }
+            renderProducts(); // Render ulang
+        }
+
+        // Tampilkan produk
+        function renderProducts() {
+            const filteredProducts = getFilteredProducts();
+            
+            if (filteredProducts.length === 0) {
+                document.getElementById('productList').innerHTML = `
+                    <div class="no-result">
+                        🌈 TIDAK ADA PRODUK 🌈
+                    </div>
+                `;
+            } else {
+                const productsHtml = filteredProducts.map(product => `
+                    <div class="product-item">
+                        <div class="product-header" onclick="toggleDetail(${product.id})">
+                            <div class="product-info">
+                                <h3>${product.name}</h3>
+                                <span class="category-tag">${product.category}</span>
+                            </div>
+                            <div style="display: flex; align-items: center;">
+                                <span class="product-price">${formatPrice(product.price)}</span>
+                                <span class="expand-icon">${openProductId === product.id ? '▼' : '▶'}</span>
+                            </div>
+                        </div>
+                        
+                        <!-- KETERANGAN PRODUK YANG SIMPEL -->
+                        <div class="product-detail-simple ${openProductId === product.id ? 'show' : ''}">
+                            <div class="detail-row">
+                                <span class="detail-label">Deskripsi:</span>
+                                <span class="detail-value">${product.desc || '-'}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Stok:</span>
+                                <span class="detail-value stock">${product.stock || '∞'} </span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Terjual:</span>
+                                <span class="detail-value sold">${product.sold || 0} </span>
+                            </div>
+                            ${product.promo ? `
+                            <div class="promo-badge">
+                                🎁 ${product.promo}
+                            </div>
+                            ` : ''}
+                            
+                            <!-- ===== TOMBOL ORDER PER PRODUK ===== -->
+                            <!-- GANTI 6281234567890 DENGAN NOMOR WA ANDA! -->
+                            <div style="margin-top: 15px; text-align: center;">
+                                <a href="https://wa.me/6285381003063?text=Halo%20min%2C%20saya%20mau%20order%20${product.name}%20harga%20${formatPrice(product.price)}" 
+                                   style="display: inline-block; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 0.9em; border: 2px solid white;"
+                                   target="_blank"
+                                   onclick="event.stopPropagation()">
+                                   📱 ORDER VIA WA
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                document.getElementById('productList').innerHTML = productsHtml;
+            }
+            
+            renderStats(filteredProducts);
+        }
+
+        // Tampilkan statistik
+        function renderStats(filteredProducts) {
+            const totalProducts = filteredProducts.length;
+            const totalCategories = new Set(filteredProducts.map(p => p.category)).size;
+            const totalValue = filteredProducts.reduce((sum, p) => sum + p.price, 0);
+            
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${totalProducts}</div>
+                    <div class="stat-label">Total Produk</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${totalCategories}</div>
+                    <div class="stat-label">Kategori</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${formatPrice(totalValue)}</div>
+                    <div class="stat-label">Total Nilai</div>
+                </div>
+            `;
+        }
+
+        // Filter kategori
+        function filterByCategory(category) {
+            currentCategory = category;
+            openProductId = null; // Tutup semua detail
+            renderCategories();
+            renderProducts();
+        }
+
+        // Pencarian
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            openProductId = null; // Tutup semua detail
+            renderProducts();
+        });
+
+        // Render awal
+        renderCategories();
+        renderProducts();
+
+        // Export functions
+        window.filterByCategory = filterByCategory;
+        window.toggleDetail = toggleDetail;
+    </script>
+</body>
+</html> RAGU SAMA GUA ENGGA USAH BELI
